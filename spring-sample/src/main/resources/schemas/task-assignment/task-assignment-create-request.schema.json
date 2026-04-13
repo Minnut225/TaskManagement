@@ -1,0 +1,12 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TaskAssignmentCreateRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["projectMemberId"],
+  "properties": {
+    "projectMemberId": {
+      "$ref": "./task-assignment.schema.json#/properties/projectMemberId"
+    }
+  }
+}

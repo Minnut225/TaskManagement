@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LabelUpdateRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "$ref": "./label.schema.json#/properties/name"
+    },
+    "colorCode": {
+      "$ref": "./label.schema.json#/properties/colorCode"
+    }
+  }
+}

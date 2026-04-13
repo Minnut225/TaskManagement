@@ -1,0 +1,46 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SearchTasksRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": {
+          "$ref": "task-definitions.schema.json#/definitions/title"
+        },
+        "status": {
+          "$ref": "task-definitions.schema.json#/definitions/status"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 255
+        },
+        "assigneeName": {
+          "type": "string",
+          "maxLength": 255
+        }
+      }
+    },
+    "pagination": {
+      "$ref": "../common/pagination.schema.json"
+    },
+    "sort": {
+      "allOf": [
+        { "$ref": "../common/sort.schema.json" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sortBy": {
+              "type": "string",
+              "enum": ["title", "status", "createdAt", "updatedAt"]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

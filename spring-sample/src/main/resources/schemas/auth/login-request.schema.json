@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LoginUserRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["username", "password"],
+  "properties": {
+    "username": {
+      "$ref": "../common/user-credential.schema.json#/definitions/username"
+    },
+    "password": {
+      "$ref": "../common/user-credential.schema.json#/definitions/password"
+    }
+  }
+}

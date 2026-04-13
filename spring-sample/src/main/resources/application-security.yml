@@ -1,0 +1,12 @@
+security:
+  authorization:
+    rules:
+      - path: /api/v1/users/search
+        roles: [ADMIN]
+      - path: /api/v1/users/**
+        roles: [USER, ADMIN]
+
+      - path: /api/v1/projects/**
+        roles: [ADMIN]
+      - path: /api/v1/auth/**
+        roles: []

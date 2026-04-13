@@ -1,0 +1,38 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  config:
+    import:
+      - optional:file:.env[.properties]
+      - classpath:application-security.yml
+
+  datasource:
+    driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.postgresql.Driver}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/TM}
+    username: ${SPRING_DATASOURCE_USERNAME:postgres}
+    password: ${SPRING_DATASOURCE_PASSWORD:123456}
+
+  jpa:
+    show-sql: ${SPRING_JPA_SHOW_SQL:true}
+    hibernate:
+      ddl-auto: ${SPRING_JPA_HIBERNATE_DDL_AUTO:validate}
+    properties:
+      hibernate:
+        dialect: ${SPRING_JPA_HIBERNATE_DIALECT:org.hibernate.dialect.PostgreSQLDialect}
+        temp:
+          use_jdbc_metadata_defaults: ${SPRING_JPA_USE_JDBC_METADATA_DEFAULTS:false}
+    open-in-view: ${SPRING_JPA_OPEN_IN_VIEW:true}
+
+logging:
+  file:
+    name: ${LOGGING_FILE_PATH:}
+
+app:
+  jwt:
+    access:
+      secret: ${JWT_ACCESS_SECRET:}
+      expires-in: ${JWT_ACCESS_EXPIRES_IN:}
+    refresh:
+      secret: ${JWT_REFRESH_SECRET:}
+      expires-in: ${JWT_REFRESH_EXPIRES_IN:}

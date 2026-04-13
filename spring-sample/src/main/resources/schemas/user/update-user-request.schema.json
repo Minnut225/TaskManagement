@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UpdateUserRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "email": {
+      "$ref": "../common/user-credential.schema.json#/definitions/email"
+    },
+    "fullname": {
+      "$ref": "../common/user-credential.schema.json#/definitions/fullname"
+    },
+    "phone": {
+      "$ref": "../common/user-credential.schema.json#/definitions/phone"
+    }
+  }
+}

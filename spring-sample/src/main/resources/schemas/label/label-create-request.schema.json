@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "LabelCreateRequest",
+  "type": "object",
+  "required": ["name"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "$ref": "./label.schema.json#/properties/name"
+    },
+    "colorCode": {
+      "$ref": "./label.schema.json#/properties/colorCode"
+    }
+  }
+}

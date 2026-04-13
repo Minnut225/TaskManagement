@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "AddProjectMemberRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["userId", "role"],
+  "properties": {
+    "userId": {
+      "$ref": "project-member.schema.json#/definitions/uuid"
+    },
+    "role": {
+      "$ref": "project-member.schema.json#/definitions/role"
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SearchEmailsRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "keywords": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": ["FAILED", "SENT", "PENDING"]
+        },
+        "createdFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdTo": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sentFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "sentTo": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "pagination": {
+      "$ref": "../common/pagination.schema.json"
+    },
+    "sort": {
+      "allOf": [
+        { "$ref": "../common/sort.schema.json" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sortBy": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "sortOrder": {
+              "type": "string"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,11 @@
+package tma.sample.common.response;
+
+public class ResponseBuilder {
+
+    public static <T> ApiResponse<T> success(T data, String message) {
+        return ApiResponse.<T>builder()
+                .message(message)
+                .data(data)
+                .build();
+    }
+}

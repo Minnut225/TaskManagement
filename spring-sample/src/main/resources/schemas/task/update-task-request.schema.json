@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UpdateTaskRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["title", "status", "priority"],
+  "properties": {
+    "title": {"$ref": "task-definitions.schema.json#/definitions/title"},
+    "description": {"$ref": "task-definitions.schema.json#/definitions/description"},
+    "priority": {"$ref": "task-definitions.schema.json#/definitions/priority"},
+    "status": {"$ref": "task-definitions.schema.json#/definitions/status"},
+    "startDate": {"$ref": "task-definitions.schema.json#/definitions/timestamp"},
+    "dueDate": {"$ref": "task-definitions.schema.json#/definitions/timestamp"},
+    "estimatedEffortMinutes": {"$ref": "task-definitions.schema.json#/definitions/nonNegativeInteger"},
+    "actualEffortMinutes": {"$ref": "task-definitions.schema.json#/definitions/nonNegativeInteger"}
+  }
+}
