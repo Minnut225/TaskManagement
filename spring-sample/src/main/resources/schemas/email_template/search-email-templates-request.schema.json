@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "SearchEmailTemplatesRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "keywords": {
+      "type": "string",
+      "maxLength": 255
+    },
+    "filter": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "emailType": {
+          "type": "string",
+          "enum": ["PROJECT_INVITE", "SYSTEM_ANNOUNCEMENT", "REGISTRATION", "TASK_STATUS_UPDATE", "TASK_ASSIGNMENT"]
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "createdFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdTo": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedFrom": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedTo": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "pagination": {
+      "$ref": "../common/pagination.schema.json"
+    },
+    "sort": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sortBy": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "sortOrder": {
+          "type": "string",
+          "enum": ["ASC", "DESC", "asc", "desc"]
+        }
+      }
+    }
+  }
+}

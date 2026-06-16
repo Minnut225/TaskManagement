@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["recipientName", "fullname", "projectName", "role", "projectUrl"],
+  "properties": {
+    "recipientName": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "fullname": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "projectName": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "role": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "projectUrl": { "type": "string", "minLength": 1, "maxLength": 500 }
+  }
+}
+

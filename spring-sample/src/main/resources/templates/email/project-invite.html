@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Project Invite</title>
+</head>
+<body style="margin:0; padding:40px 20px; background-color:#f4f7fa; font-family:'Helvetica Neue', Helvetica, Arial, sans-serif; line-height:1.5; color:#333333;">
+
+<!-- Main container (table-based for perfect email client compatibility) -->
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px; margin:0 auto; background-color:#ffffff; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.08); overflow:hidden;">
+    <tr>
+        <td style="padding:40px 35px 35px 35px;">
+
+            <!-- Greeting -->
+            <h2 style="margin:0 0 28px 0; font-size:28px; font-weight:600; color:#1f2a44;">
+                Hello <span th:text="${recipientName}" style="color:#1f2a44;">Member</span>,
+            </h2>
+
+            <!-- Message -->
+            <p style="margin:0 0 20px 0; font-size:17px; color:#444444;">
+                You have been added to project
+                <strong th:text="${projectName}" style="color:#1f2a44; font-weight:600;">Project</strong>.
+            </p>
+
+            <!-- Role -->
+            <p style="margin:0 0 12px 0; font-size:17px; color:#444444;">
+                Role:
+                <strong th:text="${role}" style="color:#1f2a44; font-weight:600;">MEMBER</strong>
+            </p>
+
+            <!-- Added by -->
+            <p style="margin:0 0 32px 0; font-size:17px; color:#444444;">
+                Added by:
+                <strong th:text="${fullname}" style="color:#1f2a44; font-weight:600;">Project Manager</strong>
+            </p>
+
+            <!-- Button -->
+            <p style="margin:0;">
+                <a
+                        th:href="${projectUrl}"
+                        style="background-color:#00a3ff; color:#ffffff; text-decoration:none; font-size:17px; font-weight:600; padding:15px 34px; border-radius:6px; display:inline-block; box-shadow:0 3px 8px rgba(0,163,255,0.3);">
+                    Open project
+                </a>
+            </p>
+
+        </td>
+    </tr>
+</table>
+
+<!-- Footer note -->
+<p style="margin:25px auto 0; max-width:600px; text-align:center; font-size:13px; color:#888888;">
+    This is an automated invitation from your project management system.
+</p>
+
+</body>
+</html>

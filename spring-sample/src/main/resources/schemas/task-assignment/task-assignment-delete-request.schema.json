@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TaskAssignmentDeleteRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["projectMemberId"],
+  "properties": {
+    "taskId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "projectMemberId": {
+      "$ref": "./task-assignment.schema.json#/properties/projectMemberId"
+    }
+  }
+}

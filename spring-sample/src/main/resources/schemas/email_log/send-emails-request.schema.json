@@ -3,182 +3,24 @@
   "title": "SendEmailsRequest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["projectId", "emailType", "recipients"],
+  "required": ["emailType", "payload", "recipients"],
   "properties": {
-    "projectId": {
-      "type": "string",
-      "minLength": 1
-    },
     "emailType": {
       "type": "string",
       "enum": ["PROJECT_INVITE", "SYSTEM_ANNOUNCEMENT", "REGISTRATION", "TASK_STATUS_UPDATE", "TASK_ASSIGNMENT"]
     },
-    "recipients": {
-      "$ref": "#/definitions/recipients"
-    }
-  },
-  "definitions": {
+    "payload": {
+      "type": "object"
+    },
     "recipients": {
       "type": "array",
       "minItems": 1,
+      "uniqueItems": true,
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": ["email", "dynamicData"],
-        "properties": {
-          "email": {
-            "type": "string",
-            "format": "email",
-            "maxLength": 255
-          },
-          "dynamicData": {
-            "type": "object",
-            "additionalProperties": false
-          }
-        }
-      }
-    },
-    "projectInviteData": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["recipientName", "role", "fullname", "title"],
-      "properties": {
-        "recipientName": { "type": "string", "maxLength": 255 },
-        "role": { "type": "string", "maxLength": 255 },
-        "fullname": { "type": "string", "maxLength": 255 },
-        "projectName": { "type": "string", "maxLength": 255 }
-      }
-    },
-    "systemAnnouncementData": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["subject", "message"],
-      "properties": {
-        "subject": { "type": "string", "maxLength": 255 },
-        "message": { "type": "string" }
-      }
-    },
-    "registrationData": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["recipientName", "username", "password"],
-      "properties": {
-        "recipientName": { "type": "string", "maxLength": 255 },
-        "username": { "type": "string", "maxLength": 255 },
-        "password": { "type": "string", "maxLength": 255 }
-      }
-    },
-    "taskStatusUpdateData": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["taskId", "newStatus", "projectMemberId"],
-      "properties": {
-        "taskId": { "type": "string", "minLength": 1 },
-        "newStatus": { "type": "string", "enum": ["TODO", "IN_PROGRESS", "DONE"] },
-        "projectMemberId": { "type": "string", "maxLength": 255 }
-      }
-    },
-    "taskAssignmentData": {
-      "type": "object",
-      "additionalProperties": false,
-      "required": ["taskId", "assigneeId", "assigneeName"],
-      "properties": {
-        "taskId": { "type": "string", "minLength": 1 },
-        "assigneeId": { "type": "string", "minLength": 1 },
-        "assigneeName": { "type": "string", "maxLength": 255 }
+        "type": "string",
+        "format": "email",
+        "maxLength": 255
       }
     }
-  },
-  "allOf": [
-    {
-      "if": {
-        "properties": { "emailType": { "const": "PROJECT_INVITE" } },
-        "required": ["emailType"]
-      },
-      "then": {
-        "properties": {
-          "recipients": {
-            "type": "array",
-            "items": {
-              "properties": {
-                "dynamicData": { "$ref": "#/definitions/projectInviteData" }
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": { "emailType": { "const": "SYSTEM_ANNOUNCEMENT" } },
-        "required": ["emailType"]
-      },
-      "then": {
-        "properties": {
-          "recipients": {
-            "type": "array",
-            "items": {
-              "properties": {
-                "dynamicData": { "$ref": "#/definitions/systemAnnouncementData" }
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": { "emailType": { "const": "REGISTRATION" } },
-        "required": ["emailType"]
-      },
-      "then": {
-        "properties": {
-          "recipients": {
-            "type": "array",
-            "items": {
-              "properties": {
-                "dynamicData": { "$ref": "#/definitions/registrationData" }
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": { "emailType": { "const": "TASK_STATUS_UPDATE" } },
-        "required": ["emailType"]
-      },
-      "then": {
-        "properties": {
-          "recipients": {
-            "type": "array",
-            "items": {
-              "properties": {
-                "dynamicData": { "$ref": "#/definitions/taskStatusUpdateData" }
-              }
-            }
-          }
-        }
-      }
-    },
-    {
-      "if": {
-        "properties": { "emailType": { "const": "TASK_ASSIGNMENT" } },
-        "required": ["emailType"]
-      },
-      "then": {
-        "properties": {
-          "recipients": {
-            "type": "array",
-            "items": {
-              "properties": {
-                "dynamicData": { "$ref": "#/definitions/taskAssignmentData" }
-              }
-            }
-          }
-        }
-      }
-    }
-  ]
+  }
 }

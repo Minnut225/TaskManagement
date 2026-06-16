@@ -1,0 +1,38 @@
+package sdc.taskmanagement.enums;
+
+/**
+ * Action types used by announcement and system log flows.
+ * @version 1.0
+ * @author Thanh
+ */
+public enum ActionType {
+    PROJECT_CREATED,
+    PROJECT_UPDATED,
+    PROJECT_STATUS_CHANGED,
+    PROJECT_DELETED,
+
+    PROJECT_MEMBER_ADDED,
+    PROJECT_MEMBER_REMOVED,
+    PROJECT_MEMBER_ROLE_CHANGED,
+    PROJECT_MEMBER_LEFT,
+
+    TASK_CREATED,
+    TASK_UPDATED,
+    TASK_DELETED,
+
+    TASK_ASSIGNED,
+    TASK_UNASSIGNED,
+
+    LABEL_CREATED,
+    LABEL_UPDATED,
+    LABEL_DELETED,
+    TASK_LABEL_ASSIGNED,
+    TASK_LABEL_UNASSIGNED,
+
+    COMMENT_CREATED,
+    COMMENT_UPDATED,
+    COMMENT_DELETED,
+
+    SYSTEM_ERROR,
+    SYSTEM_JOB_EXECUTED
+}

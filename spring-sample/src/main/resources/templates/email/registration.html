@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Registration</title>
+</head>
+<body>
+<h2>Hello <span th:text="${fullName}">User</span>,</h2>
+<p>Your account has been created successfully.</p>
+<p>Username: <strong th:text="${username}">username</strong></p>
+<p>Email: <strong th:text="${email}">user@example.com</strong></p>
+<p>Temporary password: <strong th:text="${temporaryPassword}">temp</strong></p>
+<p>
+    Please update your password at
+    <a th:href="${changePasswordUrl}" th:text="${changePasswordUrl}">link</a>.
+</p>
+</body>
+</html>
+

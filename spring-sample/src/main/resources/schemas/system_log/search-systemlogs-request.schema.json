@@ -30,23 +30,18 @@
       "$ref": "../common/pagination.schema.json"
     },
     "sort": {
-      "allOf": [
-        { "$ref": "../common/sort.schema.json" },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "sortBy": {
-              "type": "string",
-              "maxLength": 100
-            },
-            "sortOrder": {
-              "type": "string",
-              "enum": ["ASC", "DESC", "asc", "desc"]
-            }
-          }
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sortBy": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "sortOrder": {
+          "type": "string",
+          "enum": ["ASC", "DESC", "asc", "desc"]
         }
-      ]
+      }
     }
   }
 }

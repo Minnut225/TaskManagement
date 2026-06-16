@@ -1,7 +1,11 @@
 server:
+  address: 0.0.0.0
   port: ${SERVER_PORT:8080}
 
 spring:
+  application:
+    name: Task Management
+  
   config:
     import:
       - optional:file:.env[.properties]
@@ -9,7 +13,7 @@ spring:
 
   datasource:
     driver-class-name: ${SPRING_DATASOURCE_DRIVER:org.postgresql.Driver}
-    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/TM}
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/Task_Management}
     username: ${SPRING_DATASOURCE_USERNAME:postgres}
     password: ${SPRING_DATASOURCE_PASSWORD:123456}
 
@@ -24,6 +28,9 @@ spring:
           use_jdbc_metadata_defaults: ${SPRING_JPA_USE_JDBC_METADATA_DEFAULTS:false}
     open-in-view: ${SPRING_JPA_OPEN_IN_VIEW:true}
 
+springdoc:
+  remove-broken-reference-definitions: false
+
 logging:
   file:
     name: ${LOGGING_FILE_PATH:}
@@ -36,3 +43,12 @@ app:
     refresh:
       secret: ${JWT_REFRESH_SECRET:}
       expires-in: ${JWT_REFRESH_EXPIRES_IN:}
+  email:
+    sendgrid:
+      api-key: ${SENDGRID_API_KEY:}
+      from-email: ${SENDGRID_FROM_EMAIL:}
+      from-name: ${SENDGRID_FROM_NAME:Task Management}
+
+email:
+  template:
+    use-cache: ${EMAIL_TEMPLATE_USE_CACHE:false}

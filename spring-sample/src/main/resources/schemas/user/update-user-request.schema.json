@@ -4,6 +4,9 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
+    "username": {
+      "$ref": "../common/user-credential.schema.json#/definitions/username"
+    },
     "email": {
       "$ref": "../common/user-credential.schema.json#/definitions/email"
     },

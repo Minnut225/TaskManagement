@@ -9,17 +9,19 @@
       "additionalProperties": false,
       "properties": {
         "title": {
-          "$ref": "task-definitions.schema.json#/definitions/title"
+          "type": ["string", "null"],
+          "maxLength": 255
         },
         "status": {
-          "$ref": "task-definitions.schema.json#/definitions/status"
+          "type": "string",
+          "enum": ["TODO", "IN_PROGRESS", "DONE", "REVIEW", "CANCELLED"]
         },
         "label": {
-          "type": "string",
+          "type": ["string", "null"],
           "maxLength": 255
         },
         "assigneeName": {
-          "type": "string",
+          "type": ["string", "null"],
           "maxLength": 255
         }
       }
@@ -28,19 +30,18 @@
       "$ref": "../common/pagination.schema.json"
     },
     "sort": {
-      "allOf": [
-        { "$ref": "../common/sort.schema.json" },
-        {
-          "type": "object",
-          "additionalProperties": false,
-          "properties": {
-            "sortBy": {
-              "type": "string",
-              "enum": ["title", "status", "createdAt", "updatedAt"]
-            }
-          }
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sortBy": {
+          "type": "string",
+          "enum": ["title", "status", "createdAt", "updatedAt"]
+        },
+        "sortOrder": {
+          "type": "string",
+          "enum": ["ASC", "DESC", "asc", "desc"]
         }
-      ]
+      }
     }
   }
 }

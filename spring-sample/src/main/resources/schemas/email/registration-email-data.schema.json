@@ -1,0 +1,14 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["fullName", "username", "email", "temporaryPassword", "changePasswordUrl"],
+  "properties": {
+    "fullName": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "username": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "email": { "type": "string", "format": "email", "maxLength": 255 },
+    "temporaryPassword": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "changePasswordUrl": { "type": "string", "minLength": 1, "maxLength": 500 }
+  }
+}
+

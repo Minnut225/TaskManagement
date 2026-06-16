@@ -9,7 +9,7 @@
     "role": {
       "type": "string",
       "maxLength": 20,
-      "enum": ["PROJECT_MEMBER", "MEMBER"]
+      "enum": ["PROJECT_MANAGER", "MEMBER"]
     }
   }
 }

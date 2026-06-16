@@ -1,0 +1,15 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["memberName", "taskName", "projectName", "dueDate", "taskDescription", "taskUrl"],
+  "properties": {
+    "memberName": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "taskName": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "projectName": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "dueDate": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "taskDescription": { "type": "string", "minLength": 1 },
+    "taskUrl": { "type": "string", "minLength": 1, "maxLength": 500 }
+  }
+}
+

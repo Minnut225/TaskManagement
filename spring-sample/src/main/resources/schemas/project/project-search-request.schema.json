@@ -30,18 +30,18 @@
       "$ref": "../common/pagination.schema.json"
     },
     "sort": {
-      "allOf": [
-        { "$ref": "../common/sort.schema.json" },
-        {
-          "type": "object",
-          "properties": {
-            "sortBy": {
-              "type": "string",
-              "enum": ["name", "status", "createdAt", "updatedAt"]
-            }
-          }
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sortBy": {
+          "type": "string",
+          "enum": ["name", "status", "createdAt", "updatedAt"]
+        },
+        "sortOrder": {
+          "type": "string",
+          "enum": ["ASC", "DESC", "asc", "desc"]
         }
-      ]
+      }
     }
   }
 }

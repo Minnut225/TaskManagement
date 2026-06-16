@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Task Assignment</title>
+</head>
+<body>
+<h2>Hello <span th:text="${memberName}">Member</span>,</h2>
+<p>You are assigned to task <strong th:text="${taskName}">Task</strong>.</p>
+<p>Project: <span th:text="${projectName}">Project</span></p>
+<p>Due date: <span th:text="${dueDate}">N/A</span></p>
+<p>Description: <span th:text="${taskDescription}">Description</span></p>
+<p><a th:href="${taskUrl}">View task</a></p>
+</body>
+</html>
+

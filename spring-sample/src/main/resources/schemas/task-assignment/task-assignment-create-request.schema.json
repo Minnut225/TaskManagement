@@ -5,6 +5,9 @@
   "additionalProperties": false,
   "required": ["projectMemberId"],
   "properties": {
+    "assignmentId": {
+      "$ref": "./task-assignment.schema.json#/properties/projectMemberId"
+    },
     "projectMemberId": {
       "$ref": "./task-assignment.schema.json#/properties/projectMemberId"
     }

@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["pmName", "memberName", "taskName", "oldStatus", "newStatus", "updateTime", "projectDashboardUrl"],
+  "properties": {
+    "pmName": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "memberName": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "taskName": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "oldStatus": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "newStatus": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "updateTime": { "type": "string", "minLength": 1, "maxLength": 255 },
+    "projectDashboardUrl": { "type": "string", "minLength": 1, "maxLength": 500 }
+  }
+}
+

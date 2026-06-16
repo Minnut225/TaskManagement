@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "UpdateEmailRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["PENDING", "SENT", "FAILED", "DEAD"]
+    },
+    "errorMessage": {
+      "type": "string"
+    }
+  }
+}
+

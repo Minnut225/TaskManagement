@@ -3,9 +3,15 @@
   "title": "TaskAssignmentUpdateRequest",
   "type": "object",
   "additionalProperties": false,
-  "required": ["projectMemberId"],
+  "required": [
+    "projectMemberId",
+    "newAssignmentId"
+  ],
   "properties": {
     "projectMemberId": {
+      "$ref": "./task-assignment.schema.json#/properties/projectMemberId"
+    },
+    "newAssignmentId": {
       "$ref": "./task-assignment.schema.json#/properties/projectMemberId"
     }
   }
